@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>درجات الطالب</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(to bottom, #fee2e2, #f3f4f6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      width: 380px;
+      max-width: 95%;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+      padding: 18px;
+      box-sizing: border-box;
+    }
+
+    .header {
+      text-align: center;
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .header img {
+      height: 52px;
+      margin-bottom: 6px;
+    }
+
+    .header .bell {
+      position: absolute;
+      right: 0;
+      top: 0;
+      cursor: pointer;
+      font-size: 22px;
+    }
+
+    .header-title {
+      font-weight: 900;
+      font-size: 20px;
+      margin-top: 4px;
+    }
+
+    h1 {
+      color: #dc2626;
+      margin: 12px 0 0;
+      font-size: 22px;
+    }
+
+    .form {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #dc2626;
+      box-shadow: 0 0 0 2px rgba(220,38,38,0.15);
+    }
+
+    button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      margin-top: 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .primary:hover {
+      background: #b91c1c;
+    }
+
+    .back {
+      background: #e5e7eb;
+      color: #111827;
+      margin-bottom: 12px;
+    }
+
+    .info {
+      background: #fee2e2;
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 14px;
+      font-size: 15px;
+    }
+
+    .info div {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed #fca5a5;
+    }
+
+    .info div:last-child {
+      border-bottom: none;
+    }
+
+    .grades {
+      margin-top: 16px;
+      font-size: 15px;
+    }
+
+    .grades div {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .green { color: #15803d; font-weight: 700; }
+    .red { color: #b91c1c; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <span class="bell" onclick="alert('🔔 لا توجد إشعارات حالياً')">🔔</span>
+      <img src="ministry-logo.png" alt="Ministry of Education" onerror="this.style.display='none'" />
+      <div style="font-weight:800; font-size:18px; margin-top:4px;">Ministry of Education</div>
+      <h1>درجات الطالب</h1>
+    </div>
+
+    <div id="form" class="form">
+      <input id="personal" placeholder="الرقم الشخصي" />
+      <input id="academic" placeholder="الرقم الأكاديمي" />
+      <input id="year" placeholder="السنة الدراسية" />
+      <button id="submit" onclick="checkData()">عرض الدرجات</button>
+    </div>
+
+    <div id="result" style="display:none;">
+      <button class="back" onclick="goBack()">⬅️ رجوع</button>
+
+      <div class="info">
+        <div><span>الاسم</span><span>علي مازن إسماعيل السعد</span></div>
+        <div><span>الصف</span><span>3 فيز 2</span></div>
+        <div><span>المدرسة</span><span>مدينة حمد الثانوية للبنين</span></div>
+        <div><span>الرقم الأكاديمي</span><span>20240615</span></div>
+        <div><span>المعدل الفصلي</span><span>92.6</span></div>
+        <div><span>المعدل التراكمي</span><span>94.8</span></div>
+      </div>
+
+      <div class="grades" id="grades"></div>
+    </div>
+  </div>
+
+  <script>
+    const gradesData = [
+      { name: "العربي (201)", score: 91 },
+      { name: "الدين (201)", score: 94 },
+      { name: "الفيزياء (217)", score: 92 },
+      { name: "الإنجليزية (201)", score: 97 },
+      { name: "الرياضيات (253)", score: 91 },
+      { name: "الرياضيات (261)", score: 93 },
+      { name: "الكيمياء (211)", score: 89 },
+      { name: "التربية البدنية (301)", score: 98 },
+      { name: "الأحياء (215)", score: 91 }
+    ];
+
+    function checkData() {
+      const p = document.getElementById('personal').value;
+      const a = document.getElementById('academic').value;
+      const y = document.getElementById('year').value;
+
+      if (p === '091006295' && a === '615' && y === '2024') {
+        document.getElementById('form').style.display = 'none';
+        document.getElementById('result').style.display = 'block';
+        showGrades();
+      } else {
+        alert('❌ البيانات غير صحيحة');
+      }
+    }
+
+    function showGrades() {
+      const container = document.getElementById('grades');
+      container.innerHTML = '';
+      gradesData.forEach(g => {
+        const div = document.createElement('div');
+        div.innerHTML = `<span>${g.name}</span><span class="${g.score >= 90 ? 'green' : 'red'}">${g.score}</span>`;
+        container.appendChild(div);
+      });
+    }
+
+    function goBack() {
+      document.getElementById('form').style.display = 'block';
+      document.getElementById('result').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
